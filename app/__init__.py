@@ -1,3 +1,4 @@
+from flasgger import Swagger
 from flask import Flask, redirect, url_for
 from app.db import get_connection, init_db
 from app.fines import get_fine_strategy
@@ -33,10 +34,16 @@ def create_app(db_path: str = "library.db", fine_strategy_name: str = "per_day")
     app.register_blueprint(members_bp)
     app.register_blueprint(borrow_bp)
     app.register_blueprint(reports_bp)
+    Swagger(app)
 
     @app.route("/")
     def home():
-        """Redirect the home page to the books catalog."""
+        """Redirect home page to books list.
+        ---
+        responses:
+          302:
+            description: Redirect to /books
+        """
         return redirect(url_for("books.list_books"))
 
     return app

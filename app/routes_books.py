@@ -7,7 +7,35 @@ books_bp = Blueprint("books", __name__)
 # List all books or add a new book (FR1)
 @books_bp.route("/books", methods=["GET", "POST"])
 def list_books():
-    """Handle GET to list books and POST to add a new book."""
+    """List all books or add a new book.
+    ---
+    parameters:
+      - name: title
+        in: formData
+        type: string
+        required: false
+        description: Book title (required on POST)
+      - name: author
+        in: formData
+        type: string
+        required: false
+        description: Book author (required on POST)
+      - name: isbn
+        in: formData
+        type: string
+        required: false
+        description: Book ISBN (required on POST)
+      - name: copies
+        in: formData
+        type: integer
+        required: false
+        description: Number of copies (required on POST)
+    responses:
+      200:
+        description: HTML page listing all books
+      302:
+        description: Redirect to /books after adding a book
+    """
     book_repo = current_app.config["BOOK_REPO"]
     if request.method == "POST":
         title = request.form["title"].strip()
