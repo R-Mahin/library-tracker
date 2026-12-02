@@ -4,7 +4,7 @@ import sqlite3
 # Open a SQLite connection with Row factory for dict-like column access
 def get_connection(db_path: str = "library.db") -> sqlite3.Connection:
     """Open and return a SQLite connection to the given database path."""
-    conn = sqlite3.connect(db_path)
+    conn = sqlite3.connect(db_path, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     return conn
 
