@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Overdue Borrowings Report</h1>
+<p>Reference date: {{ today }}</p>
+
+<table>
+  <thead>
+    <tr><th>ID</th><th>Book ID</th><th>Member ID</th><th>Borrow Date</th><th>Due Date</th></tr>
+  </thead>
+  <tbody>
+    {% for b in overdue %}
+    <tr>
+      <td>{{ b.id }}</td>
+      <td>{{ b.book_id }}</td>
+      <td>{{ b.member_id }}</td>
+      <td>{{ b.borrow_date }}</td>
+      <td>{{ b.due_date }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">No overdue borrowings.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

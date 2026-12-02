@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Search Books</h1>
+
+<form method="get" action="/search">
+  <input type="text" name="q" value="{{ query }}" placeholder="Title or author...">
+  <button type="submit">Search</button>
+</form>
+
+<table>
+  <thead>
+    <tr><th>ID</th><th>Title</th><th>Author</th><th>ISBN</th><th>Copies</th></tr>
+  </thead>
+  <tbody>
+    {% for book in books %}
+    <tr>
+      <td>{{ book.id }}</td>
+      <td>{{ book.title }}</td>
+      <td>{{ book.author }}</td>
+      <td>{{ book.isbn }}</td>
+      <td>{{ book.copies }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">No matching books found.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
