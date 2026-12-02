@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Borrow a Book</h1>
+
+<form method="post" action="/borrow">
+  <label>Member:
+    <select name="member_id" required>
+      {% for member in members %}
+      <option value="{{ member.id }}">{{ member.name }} ({{ member.email }})</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label>Book:
+    <select name="book_id" required>
+      {% for book in books %}
+      <option value="{{ book.id }}">{{ book.title }} ({{ book.copies }} left)</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button type="submit">Borrow Book</button>
+</form>
+{% endblock %}

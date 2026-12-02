@@ -3,6 +3,7 @@ from app.db import get_connection, init_db
 from app.fines import get_fine_strategy
 from app.repositories import BookRepository, BorrowingRepository, MemberRepository
 from app.routes_books import books_bp
+from app.routes_borrow import borrow_bp
 from app.routes_members import members_bp
 from app.service import LibraryService
 
@@ -29,6 +30,7 @@ def create_app(db_path: str = "library.db", fine_strategy_name: str = "per_day")
 
     app.register_blueprint(books_bp)
     app.register_blueprint(members_bp)
+    app.register_blueprint(borrow_bp)
 
     @app.route("/")
     def home():

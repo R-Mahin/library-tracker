@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Return a Book</h1>
+
+<table>
+  <thead>
+    <tr><th>ID</th><th>Book ID</th><th>Member ID</th><th>Borrow Date</th><th>Due Date</th><th>Action</th></tr>
+  </thead>
+  <tbody>
+    {% for b in borrowings %}
+    <tr>
+      <td>{{ b.id }}</td>
+      <td>{{ b.book_id }}</td>
+      <td>{{ b.member_id }}</td>
+      <td>{{ b.borrow_date }}</td>
+      <td>{{ b.due_date }}</td>
+      <td>
+        <form method="post" action="/return" style="margin:0;">
+          <input type="hidden" name="borrowing_id" value="{{ b.id }}">
+          <button type="submit">Return</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6">No active borrowings.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
