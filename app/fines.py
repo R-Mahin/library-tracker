@@ -17,8 +17,8 @@ class NoFine(FineStrategy):
 
 # Fine strategy that charges a fixed taka rate per day past the due date
 class PerDayFine(FineStrategy):
-    def __init__(self, rate: int = 5) -> None:
-        """Initialize the per-day fine rate (default: 5 taka/day)."""
+    def __init__(self, rate: int = 2) -> None:
+        """Initialize the per-day fine rate (default: 2 taka/day)."""
         self.rate = rate
 
     def calculate(self, days_late: int) -> int:
