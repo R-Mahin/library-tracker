@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Library Tracker</title>
+  <style>
+    body { font-family: sans-serif; max-width: 900px; margin: 24px auto; padding: 0 16px; }
+    nav a { margin-right: 14px; text-decoration: none; color: #0366d6; font-weight: bold; }
+    table { border-collapse: collapse; width: 100%; margin-top: 16px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    form { margin: 16px 0; }
+    input, select, button { padding: 6px 10px; margin: 4px 4px 4px 0; }
+    .flash { padding: 10px; background: #eef6ff; border: 1px solid #99c2ff; margin: 12px 0; }
+  </style>
+</head>
+<body>
+  <nav>
+    <strong>Library Tracker</strong> |
+    <a href="/books">Books</a>
+    <a href="/members">Members</a>
+    <a href="/borrow">Borrow</a>
+    <a href="/return">Return</a>
+    <a href="/search">Search</a>
+    <a href="/overdue">Overdue</a>
+  </nav>
+  <hr>
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      {% for msg in messages %}
+        <div class="flash">{{ msg }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</body>
+</html>
